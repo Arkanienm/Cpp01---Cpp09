@@ -1,0 +1,61 @@
+#include "../includes/MateriaSource.hpp"
+
+MateriaSource::MateriaSource()
+{
+	for (int i = 0; i < 4; i++)
+		_templates[i] = NULL;
+}
+
+MateriaSource::MateriaSource(MateriaSource const &src)
+{
+	for (int i = 0; i < 4; i++)
+	{
+		if (src._templates[i])
+			this->_templates[i] = src._templates[i]->clone();
+		else
+			this->_templates[i] = NULL;
+	}
+}
+
+MateriaSource &MateriaSource::operator=(MateriaSource const &src)
+{
+	for (int i = 0; i < 4; i++)
+	{
+		if (this->_templates[i])
+			delete this->_templates[i];
+		if (src._templates[i])
+			this->_templates[i] = src._templates[i]->clone();
+		else
+			this->_templates[i] = NULL;
+	}
+	return *this;
+}
+
+MateriaSource::~MateriaSource()
+{
+	for (int i = 0; i < 4; i++)
+		if (this->_templates[i])
+			delete this->_templates[i];
+}
+
+void MateriaSource::learnMateria(AMateria *m)
+{
+	for (int i = 0; i < 4; i++)
+	{
+		if (!this->_templates[i])
+		{
+			this->_templates[i] = m;
+			break;
+		}
+	}
+}
+
+AMateria *MateriaSource::createMateria(std::string const &type)
+{
+	for (int i = 0; i < 4; i++)
+	{
+		if (this->_templates[i] && this->_templates[i]->getType() == type)
+			return this->_templates[i]->clone();
+	}
+	return NULL;
+}
